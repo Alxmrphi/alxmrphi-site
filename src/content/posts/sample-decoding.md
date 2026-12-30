@@ -3,6 +3,7 @@ title: "Sample post: decoding a noisy signal"
 description: "Placeholder description: one sentence on what the post covers."
 date: 2026-12-21
 topic: bci
+draft: true
 ---
 
 This is placeholder text for a sample post. It shows how a paragraph sits on the page, how wide the lines run and how the spacing feels when someone is reading.

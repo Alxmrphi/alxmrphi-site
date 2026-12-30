@@ -9,6 +9,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date().optional(), // pages without a date stay out of Latest posts
+    draft: z.boolean().default(false), // drafts show in `npm run dev` but not on the live site
     topic: z.enum(topics.map((t) => t.slug)),
   }),
 });

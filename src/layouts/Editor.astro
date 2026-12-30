@@ -30,8 +30,8 @@ const { title, tab, openTopic, currentPost, headings, facts } = Astro.props;
         </div>
       </div>
       <QuickOpen />
-      {/* Placeholders: add an href to each when its page exists. */}
-      <div class="links"><a>About Me</a><a>Research</a><a>Contact</a></div>
+      {/* Add Research and Contact here when their pages exist. */}
+      <div class="links"><a href="/posts/about-me/">About Me</a></div>
     </div>
     <Tabs label={tab} isFile={!!currentPost} path={Astro.url.pathname} />
     <main>
@@ -72,7 +72,7 @@ const { title, tab, openTopic, currentPost, headings, facts } = Astro.props;
   .banner p { margin: 0.2rem 0 0; color: var(--soft); font-size: 0.8125rem; line-height: 1.3; text-wrap: balance; }
   .name span { color: var(--red); }
   .links { display: flex; gap: 1.5rem; justify-self: end; color: var(--soft); font-size: 0.9375rem; white-space: nowrap; }
-  .links a { cursor: default; }
+  .links a { text-decoration: none; }
   .links a:hover { color: var(--text); }
   main {
     box-sizing: border-box;

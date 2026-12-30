@@ -18,10 +18,10 @@ const pad = 1.2;
   }
   svg {
     position: absolute;
-    top: 0;
+    top: var(--bar);
     left: calc(var(--edge) - var(--stroke));
     width: calc(var(--stroke) * 2);
-    height: 100%;
+    height: calc(100% - var(--bar));
   }
   line {
     stroke: var(--mark);

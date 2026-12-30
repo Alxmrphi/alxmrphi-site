@@ -1,0 +1,12 @@
+---
+title: "Sample post: comparing electrode types"
+description: "Placeholder description: one sentence on what the post covers."
+date: 2026-11-30
+topic: bci
+---
+
+This is placeholder text for a sample post. It shows how a paragraph sits on the page, how wide the lines run and how the spacing feels when someone is reading.
+
+## A placeholder heading
+
+More placeholder text goes here. A real post could hold images, diagrams or interactive pieces in this space.

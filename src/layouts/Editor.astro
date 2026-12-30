@@ -1,0 +1,67 @@
+---
+// The editor frame around every page: tabs on top, page on the left, file tree on the right.
+import '../styles/global.css';
+import Background from '../components/Background.astro';
+import Explorer from '../components/Explorer.astro';
+const { title, tab, openTopic, currentPost } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | My site` : 'My site'}</title>
+  </head>
+  <body>
+    <Background />
+    <header>
+      <a href="/" aria-current={tab ? undefined : 'page'}>Latest posts</a>
+      {tab && <span class="tab">{tab}</span>}
+      <button popovertarget="explorer">Files</button>
+    </header>
+    <main><slot /></main>
+    <Explorer openTopic={openTopic} currentPost={currentPost} />
+  </body>
+</html>
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    box-sizing: border-box;
+    width: var(--edge);
+    height: var(--bar);
+    background: var(--deep);
+    font-size: 0.875rem;
+    line-height: var(--bar);
+  }
+  header > * { padding: 0 1.1rem; white-space: nowrap; }
+  a { flex: none; color: var(--soft); text-decoration: none; }
+  a:hover { color: var(--text); }
+  .tab { overflow: hidden; text-overflow: ellipsis; }
+  a[aria-current], .tab {
+    background: var(--blue);
+    color: var(--text);
+    box-shadow: inset 0 2px var(--accent);
+  }
+  button { display: none; }
+  main {
+    box-sizing: border-box;
+    width: calc(var(--edge) - var(--stroke));
+    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(0.75rem, 3vw, 3rem) 6rem;
+  }
+  @media (max-width: 960px) {
+    header { width: 100%; }
+    button {
+      display: block;
+      flex: none;
+      margin-left: auto;
+      border: 0;
+      background: var(--green);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+  }
+</style>

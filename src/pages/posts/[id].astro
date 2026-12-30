@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import Editor from '../../layouts/Editor.astro';
+import { topicName } from '../../topics';
+import { getPosts, formatDate } from '../../lib/posts';
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { title, date, topic } = post.data;
+const { Content } = await render(post);
+---
+<Editor title={title} tab={title} openTopic={topic} currentPost={post.id}>
+  <article class="lines">
+    <h1>{title}</h1>
+    <p class="meta">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+      <a href={`/topics/${topic}/`}>{topicName(topic)}</a>
+    </p>
+    <Content />
+  </article>
+</Editor>

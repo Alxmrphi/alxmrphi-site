@@ -1,0 +1,24 @@
+---
+import { topicName } from '../topics';
+import { formatDate } from '../lib/posts';
+const { heading, posts } = Astro.props;
+---
+<div class="lines">
+  <h1>{heading}</h1>
+  {posts.map(({ id, data }) => (
+    <>
+      <h2><a href={`/posts/${id}/`}>{data.title}</a></h2>
+      <p>{data.description}</p>
+      <p class="meta">
+        <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+        <a href={`/topics/${data.topic}/`}>{topicName(data.topic)}</a>
+      </p>
+    </>
+  ))}
+</div>
+<style>
+  h2 { font-size: 1.25rem; margin-top: 2.25rem; }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  p { margin-block: 0.35rem 0; }
+</style>

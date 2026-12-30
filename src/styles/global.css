@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+  --blue: #08203d;
+  --green: #0a3b3e;
+  --deep: #05172e; /* tab bar and code blocks */
+  --mark: #34708a; /* Ogham strokes */
+  --text: #e6eef5;
+  --soft: #9dbccd; /* dates, line numbers, icons */
+  --accent: #8fd3ff; /* links */
+  --rule: #2d6267;
+  --bar: 2.75rem; /* tab bar height */
+  --edge: calc(100% - 22rem); /* where blue meets green */
+  --stroke: 84px; /* length of a full Ogham stroke */
+}
+@media (max-width: 960px) {
+  :root {
+    --edge: calc(100% - 36px);
+    --stroke: 26px;
+  }
+}
+body {
+  margin: 0;
+  background: var(--blue);
+  color: var(--text);
+  font: 1.0625rem/1.65 system-ui, sans-serif;
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Page content, numbered down the side like lines in an editor. */
+.lines { counter-reset: line; max-width: 44rem; }
+.lines > * { position: relative; margin-left: 2.75rem; overflow-wrap: break-word; }
+.lines > *::before {
+  counter-increment: line;
+  content: counter(line);
+  position: absolute;
+  right: calc(100% + 1.25rem);
+  color: var(--soft);
+  opacity: 0.6;
+  font: 0.8125rem/1 ui-monospace, Menlo, Consolas, monospace;
+  top: 0.45em;
+}
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.lines > h1::before { top: 1.3em; }
+.lines > h2::before { top: 0.6em; }
+.meta { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--soft); font-size: 0.9375rem; }
+.lines > .astro-code {
+  padding: 1rem;
+  background-color: var(--deep) !important;
+  font: 0.9rem/1.6 ui-monospace, Menlo, Consolas, monospace;
+}
+.lines > .astro-code::before { content: none; }
+@media (max-width: 960px) {
+  .lines > * { margin-left: 1.75rem; }
+  .lines > *::before { right: calc(100% + 0.6rem); }
+}

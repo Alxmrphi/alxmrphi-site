@@ -1,0 +1,12 @@
+---
+import Editor from '../../layouts/Editor.astro';
+import PostList from '../../components/PostList.astro';
+import { topics } from '../../topics';
+import { getPosts } from '../../lib/posts';
+export const getStaticPaths = () => topics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } }));
+const { topic } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.topic === topic.slug);
+---
+<Editor title={topic.name} tab={topic.name} openTopic={topic.slug}>
+  <PostList heading={topic.name} posts={posts} />
+</Editor>

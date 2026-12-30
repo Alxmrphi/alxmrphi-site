@@ -1,0 +1,86 @@
+---
+// The tab row. Pages you open stay as tabs until you close them or the browser tab.
+import FileIcon from './FileIcon.astro';
+const { label, isFile, path } = Astro.props;
+---
+<header>
+  <button popovertarget="explorer">Menu</button>
+  <div class="tabs">
+    <a class="home" href="/" aria-current={label ? undefined : 'page'}>Latest posts</a>
+    {label && (
+      <div class="tab" data-current>
+        <a href={path} aria-current="page">{isFile && <FileIcon />}<span>{label}</span></a>
+        <button aria-label={`Close ${label}`} title="Close">×</button>
+      </div>
+    )}
+  </div>
+  <template><div class="tab"><a><FileIcon /><span></span></a><button title="Close">×</button></div></template>
+</header>
+
+<script is:inline>
+  {
+    const header = document.querySelector('header');
+    const row = header.querySelector('.tabs');
+    const current = row.querySelector('[data-current]');
+    const home = row.querySelector('.home').getAttribute('href');
+    let tabs = [];
+    try { tabs = JSON.parse(sessionStorage.getItem('tabs')) ?? []; } catch {}
+    const save = () => { try { sessionStorage.setItem('tabs', JSON.stringify(tabs)); } catch {} };
+
+    const here = current?.querySelector('a').getAttribute('href');
+    if (current && !tabs.some((t) => t.href === here))
+      tabs.push({ href: here, label: current.querySelector('span').textContent, file: !!current.querySelector('svg') });
+    save();
+
+    for (const tab of tabs) {
+      let el = current;
+      if (tab.href !== here) {
+        el = header.querySelector('template').content.firstElementChild.cloneNode(true);
+        el.querySelector('a').setAttribute('href', tab.href);
+        el.querySelector('span').textContent = tab.label;
+        el.querySelector('button').setAttribute('aria-label', `Close ${tab.label}`);
+        if (!tab.file) el.querySelector('svg').remove();
+      }
+      row.append(el);
+      el.querySelector('button').onclick = () => {
+        const i = tabs.indexOf(tab);
+        tabs.splice(i, 1);
+        save();
+        // Closing the page you are on moves to its neighbour.
+        if (el === current) location.href = (tabs[i] ?? tabs[i - 1])?.href ?? home;
+        else el.remove();
+      };
+    }
+    if (current) row.scrollLeft = current.offsetLeft + current.offsetWidth - row.clientWidth;
+  }
+</script>
+
+<style>
+  header {
+    position: sticky;
+    top: var(--banner);
+    z-index: 1;
+    display: flex;
+    margin-left: var(--edge);
+    height: var(--bar);
+    background: var(--deep);
+    font-size: 0.875rem;
+    line-height: var(--bar);
+    white-space: nowrap;
+  }
+  .tabs { position: relative; display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .tab { display: flex; flex: none; border-right: 1px solid var(--blue); }
+  .home, .tab a { display: flex; flex: none; align-items: center; gap: 0.4rem; padding: 0 0.3rem 0 1rem; color: var(--soft); text-decoration: none; }
+  .home { padding-right: 1rem; border-right: 1px solid var(--blue); }
+  .home:hover, .tab a:hover { color: var(--text); }
+  button { padding: 0 0.6rem; border: 0; background: none; color: var(--soft); font: inherit; cursor: pointer; }
+  .tab button { font-size: 1.1rem; }
+  .tab button:hover { color: var(--text); }
+  .home[aria-current], .tab[data-current] { background: var(--blue); box-shadow: inset 0 2px var(--accent); }
+  [aria-current] { color: var(--text) !important; }
+  header > button { display: none; }
+  @media (max-width: 960px) {
+    header { margin-left: 0; }
+    header > button { display: block; flex: none; padding: 0 1rem; background: var(--green); color: var(--text); }
+  }
+</style>

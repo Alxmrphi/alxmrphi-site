@@ -1,0 +1,45 @@
+---
+// The bar along the bottom: where you are, the line you are on and facts about the page.
+const { place, facts } = Astro.props;
+---
+<footer>
+  <span>{place}</span>
+  <span class="line" aria-hidden="true">Ln 1</span>
+  {facts.map((fact) => <span>{fact}</span>)}
+</footer>
+
+<script is:inline>
+  {
+    // The line under the pointer is the current line.
+    const lines = [...document.querySelectorAll('main .lines > :not(.astro-code)')];
+    const label = document.querySelector('footer .line');
+    let last;
+    document.querySelector('main').onpointerover = (e) => {
+      const i = lines.findIndex((el) => el.contains(e.target));
+      if (i < 0) return;
+      last?.classList.remove('current');
+      last = lines[i];
+      last.classList.add('current');
+      label.textContent = `Ln ${i + 1}`;
+    };
+  }
+</script>
+
+<style>
+  footer {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1;
+    display: flex;
+    gap: 1.25rem;
+    box-sizing: border-box;
+    height: var(--status);
+    padding: 0 1rem;
+    background: #14557f;
+    color: #fff;
+    font-size: 0.8125rem;
+    line-height: var(--status);
+    white-space: nowrap;
+  }
+  .line { margin-left: auto; }
+</style>

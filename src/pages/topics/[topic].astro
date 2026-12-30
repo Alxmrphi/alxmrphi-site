@@ -7,6 +7,6 @@ export const getStaticPaths = () => topics.map((topic) => ({ params: { topic: to
 const { topic } = Astro.props;
 const posts = (await getPosts()).filter((p) => p.data.topic === topic.slug);
 ---
-<Editor title={topic.name} tab={topic.name} openTopic={topic.slug}>
+<Editor title={topic.name} tab={topic.name} openTopic={topic.slug} facts={[`${posts.length} ${posts.length === 1 ? 'file' : 'files'}`]}>
   <PostList heading={topic.name} posts={posts} />
 </Editor>

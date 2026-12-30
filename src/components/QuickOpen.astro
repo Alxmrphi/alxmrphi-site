@@ -1,0 +1,108 @@
+---
+// The box in the banner. It opens a list of every page: type to filter, arrow keys to move.
+import { topics, topicName } from '../topics';
+import { getPosts } from '../lib/posts';
+import FileIcon from './FileIcon.astro';
+const posts = await getPosts();
+---
+<button class="open" aria-label="Go to a post or folder">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="9.5" r="6.5" /><path d="m9.4 14.1-6.9 6.9" /></svg>
+  <span>Go to a post or folder</span>
+  <kbd>Ctrl K</kbd>
+</button>
+<dialog aria-label="Go to a post or folder">
+  <input type="text" placeholder="Go to a post or folder" aria-label="Go to a post or folder" autocomplete="off" />
+  <ul>
+    {posts.map((p) => (
+      <li><a href={`/posts/${p.id}/`}><FileIcon /><span>{p.data.title}</span><small>{topicName(p.data.topic)}</small></a></li>
+    ))}
+    {topics.map((t) => (
+      <li><a href={`/topics/${t.slug}/`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 12.5v-9H6l1.5 2h7v7z" /></svg><span>{t.name}</span><small>Folder</small></a></li>
+    ))}
+  </ul>
+  <p role="status" hidden>Nothing found.</p>
+</dialog>
+
+<script is:inline>
+  {
+    const dialog = document.querySelector('dialog');
+    const input = dialog.querySelector('input');
+    const items = [...dialog.querySelectorAll('li')];
+    const shown = () => items.filter((li) => !li.hidden).map((li) => li.firstElementChild);
+    const filter = () => {
+      const words = input.value.toLowerCase().split(/\s+/);
+      for (const li of items) li.hidden = !words.every((w) => li.textContent.toLowerCase().includes(w));
+      items.forEach((li) => li.classList.toggle('first', li.firstElementChild === shown()[0]));
+      dialog.querySelector('p').hidden = shown().length > 0;
+    };
+    const open = () => {
+      if (dialog.open) return;
+      input.value = '';
+      filter();
+      dialog.showModal();
+    };
+    const button = document.querySelector('.open');
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) button.querySelector('kbd').textContent = '⌘ K';
+    button.onclick = open;
+    document.onkeydown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
+    };
+    input.oninput = filter;
+    dialog.onclick = (e) => { if (e.target === dialog || e.target.closest('a')) dialog.close(); };
+    dialog.onkeydown = (e) => {
+      const links = shown();
+      const i = links.indexOf(document.activeElement);
+      if (e.key === 'Enter' && i < 0) links[0]?.click();
+      else if (e.key === 'ArrowDown') links[Math.min(i < 0 ? 1 : i + 1, links.length - 1)]?.focus();
+      else if (e.key === 'ArrowUp') (links[i - 1] ?? input).focus();
+      else return;
+      e.preventDefault();
+    };
+  }
+</script>
+
+<style>
+  svg { flex: none; width: 1rem; fill: none; stroke: var(--soft); stroke-width: 1.4; }
+  .open {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: min(30rem, 40vw);
+    padding: 0.45rem 0.75rem;
+    border: 1px solid #24506f;
+    border-radius: 6px;
+    background: var(--blue);
+    color: var(--soft);
+    font: 0.875rem/1.25 var(--sans);
+    cursor: pointer;
+  }
+  .open:hover { border-color: var(--soft); color: var(--text); }
+  kbd { margin-left: auto; font: 0.75rem var(--mono); }
+  dialog {
+    box-sizing: border-box;
+    width: min(38rem, calc(100vw - 1.5rem));
+    max-height: 70vh;
+    margin: 0.6rem auto auto;
+    padding: 0.5rem;
+    border: 1px solid #24506f;
+    border-radius: 6px;
+    background: var(--deep);
+    color: var(--text);
+    font-size: 0.9375rem;
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 0.35); }
+  input { box-sizing: border-box; width: 100%; padding: 0.5rem 0.65rem; border: 1px solid #24506f; background: var(--blue); color: var(--text); font: 1rem var(--sans); }
+  input::placeholder { color: var(--soft); opacity: 1; }
+  ul { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+  a { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.65rem; color: inherit; text-decoration: none; }
+  a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  small { flex: none; margin-left: auto; color: var(--soft); }
+  a:hover { background: rgb(255 255 255 / 0.07); }
+  input:focus ~ ul .first a, a:focus { background: rgb(143 211 255 / 0.2); }
+  p { margin: 0; padding: 0.6rem 0.65rem 0.2rem; color: var(--soft); }
+  @media (max-width: 960px) {
+    .open { width: auto; padding: 0.7rem; }
+    .open span, kbd { display: none; }
+    a { padding-block: 0.65rem; }
+  }
+</style>

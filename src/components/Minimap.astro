@@ -1,0 +1,58 @@
+---
+// A small copy of the page down the right-hand side. Click or drag it to scroll.
+---
+<div class="minimap" aria-hidden="true"><div class="copy" inert></div><div class="view"></div></div>
+
+<script is:inline>
+  {
+    const map = document.querySelector('.minimap');
+    const copy = map.querySelector('.copy');
+    const view = map.querySelector('.view');
+    const main = document.querySelector('main');
+    const page = document.documentElement;
+    copy.append(...[...main.children].map((el) => el.cloneNode(true)));
+    copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+
+    let scale, shift;
+    const draw = () => {
+      if (!map.isConnected || !map.clientWidth) return;
+      const { width, padding } = getComputedStyle(main);
+      copy.style.width = width;
+      copy.style.padding = padding;
+      scale = map.clientWidth / main.offsetWidth;
+      const seen = map.clientHeight;
+      const scrollable = page.scrollHeight - page.clientHeight;
+      // A long page slides past, so the part you are reading is always in the map.
+      shift = scrollable > 0 ? (Math.max(0, main.offsetHeight * scale - seen) * scrollY) / scrollable : 0;
+      copy.style.transform = `translateY(${-shift}px) scale(${scale})`;
+      view.style.height = `${seen * scale}px`;
+      view.style.transform = `translateY(${scrollY * scale - shift}px)`;
+    };
+    new ResizeObserver(draw).observe(main);
+    window.onscroll = window.onresize = draw;
+
+    const go = (e) => scrollTo(0, (e.clientY - map.getBoundingClientRect().top + shift) / scale - map.clientHeight / 2);
+    map.onpointerdown = (e) => { map.setPointerCapture(e.pointerId); go(e); };
+    map.onpointermove = (e) => { if (map.hasPointerCapture(e.pointerId)) go(e); };
+  }
+</script>
+
+<style>
+  .minimap { display: none; }
+  @media (min-width: 1200px) {
+    .minimap {
+      position: fixed;
+      inset: var(--top) 0 var(--status) auto;
+      display: block;
+      width: 7.5rem;
+      overflow: hidden;
+      border-left: 1px solid var(--deep);
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+    }
+  }
+  .copy { position: absolute; top: 0; left: 0; box-sizing: border-box; transform-origin: 0 0; opacity: 0.75; pointer-events: none; }
+  .view { position: absolute; top: 0; left: 0; width: 100%; background: rgb(143 211 255 / 0.1); }
+  .minimap:hover .view { background: rgb(143 211 255 / 0.18); }
+</style>

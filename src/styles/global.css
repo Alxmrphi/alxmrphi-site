@@ -18,6 +18,7 @@
   --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
   --bar: 2.75rem; /* tab bar height */
   --top: calc(var(--banner) + var(--bar));
+  --status: 1.625rem; /* status bar height */
   --strip: 3rem; /* icon strip width */
   --edge: 24rem; /* width of the green side, where it meets the blue */
   --stroke: 84px; /* length of a full Ogham stroke */
@@ -55,6 +56,11 @@ a { color: var(--accent); }
 }
 h1, h2, h3 { line-height: 1.25; text-wrap: balance; font-stretch: 112%; scroll-margin-top: calc(var(--top) + 1rem); }
 h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); }
+
+/* The line under the pointer */
+.lines > .current { background: rgb(143 211 255 / 0.05); }
+.lines > .current::before { color: var(--text); opacity: 1; }
+
 .lines > h1::before { top: 1.3em; }
 .lines > h2::before { top: 0.6em; }
 .meta { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--soft); font-size: 0.9375rem; }

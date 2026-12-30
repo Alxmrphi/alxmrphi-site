@@ -4,6 +4,6 @@ import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 const posts = (await getPosts()).filter((p) => p.data.date);
 ---
-<Editor openTopic={posts[0]?.data.topic}>
+<Editor openTopic={posts[0]?.data.topic} facts={[`${posts.length} posts`]}>
   <PostList heading="Latest posts" posts={posts} />
 </Editor>

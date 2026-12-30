@@ -9,8 +9,10 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { title, date, topic } = post.data;
 const { Content, headings } = await render(post);
+const words = post.body.split(/\s+/).filter(Boolean).length;
 ---
-<Editor title={title} tab={`${post.id}.md`} openTopic={topic} currentPost={post.id} headings={headings}>
+<Editor title={title} tab={`${post.id}.md`} openTopic={topic} currentPost={post.id} headings={headings}
+  facts={[`${words} words`, `${Math.ceil(words / 220)} min read`, 'Markdown']}>
   <article class="lines">
     <h1>{title}</h1>
     <p class="meta">

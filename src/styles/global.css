@@ -14,7 +14,7 @@
   --accent: #8fd3ff; /* links */
   --rule: #2d6267;
   --red: #ff5a4f; /* the "Al" in the banner */
-  --banner: 4rem;
+  --banner: 5.5rem; /* banner height */
   --sans: Selawik, 'Segoe UI', system-ui, sans-serif; /* sidebar, tabs and buttons */
   --mono: 'Cascadia Code Variable', Consolas, Menlo, monospace; /* code and line numbers */
   --title: var(--mono); /* name and headings */

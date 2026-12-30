@@ -1,52 +1,87 @@
 // Everything on the About Me page except the opening lines, which are in content/posts/about-me.md.
-// All of it is placeholder text for now. To add a picture, save it in src/assets/about/, import it
+// Text in [square brackets] is a placeholder. To add a picture, save it in src/assets/about/, import it
 // at the top of this file (import logo from './assets/about/logo.svg') and set `logo` or `badge` to it.
 import type { ImageMetadata } from 'astro';
 
-export const interests: string[] = [
-  '[Interest one]',
-  '[Interest two]',
-  '[Interest three]',
-  '[Interest four]',
-  '[Interest five]',
+export const interests: { title: string; text: string }[] = [
+  { title: 'Exploring new technologies', text: 'Especially where they bridge the gap between human and machine competencies and intelligence.' },
+  { title: 'Data visualisation', text: 'Engaging visuals that condense findings and get them across efficiently.' },
+  { title: 'Brain-computer interfaces', text: 'A passionate hobbyist.' },
 ];
 
-export const certifications: { title: string; verify?: string; badge?: ImageMetadata; inProgress?: boolean }[] = [
-  { title: '[AWS certification one]' },
-  { title: '[AWS certification two]' },
-  { title: '[AWS certification three]', inProgress: true },
+export const certifications: { title: string; date?: string; verify?: string; badge?: ImageMetadata; inProgress?: boolean }[] = [
+  { title: 'AWS Machine Learning Engineer', date: 'September 2026' },
+  { title: 'AWS AI Practitioner', date: 'October 2025' },
+  { title: 'AWS Cloud Practitioner', date: 'September 2025' },
+  { title: 'AWS Solutions Architect Associate', inProgress: true },
+  { title: 'AWS GenAI Developer Professional', inProgress: true },
 ];
 
-/** Most recent first. The first one gets the biggest circle. */
-export const history: { title: string; place: string; dates: string; text: string; logo?: ImageMetadata; gained: string[] }[] = [
+/** Most recent first, by end date. The first one gets the biggest circle. */
+export const history: { title: string; place: string; dates: string; text?: string; logo?: ImageMetadata; gained: string[] }[] = [
   {
-    title: '[Current job title]',
-    place: '[Employer]',
-    dates: '[Year] to now',
-    text: '[A line or two about what the job involves.]',
-    gained: ['[Skill]', '[Project]', '[Technology]', '[Responsibility]', '[Experience]'],
+    title: 'Senior AI & ML Instructor',
+    place: 'Decoded',
+    dates: 'Feb 2026 to now',
+    text: 'Teaching Level 6 AI Engineering apprenticeships and AI Accelerator programmes for private clients.',
+    gained: ['Curriculum design', 'Live workshops', 'PyTorch, TensorFlow and JAX', 'AWS, Azure and GCP', 'Monitoring and CI/CD'],
   },
   {
-    title: '[Previous job title]',
-    place: '[Employer]',
-    dates: '[Year] to [year]',
-    text: '[A line or two about what the job involved.]',
-    gained: ['[Skill]', '[Project]', '[Technology]'],
+    title: 'Technical Trainer (Generative AI & Machine Learning)',
+    place: 'Bell Integration',
+    dates: 'Feb 2025 to Feb 2026',
+    text: 'Upskilling business teams to work with LLMs and foundation models, in theory and in code.',
+    gained: ['RAG and agentic AI', 'Transformers and diffusion models', 'AI ethics and trust'],
   },
   {
-    title: '[Degree]',
-    place: '[University]',
-    dates: '[Year] to [year]',
-    text: '[A line about the course or thesis.]',
-    gained: ['[Subject]', '[Method]', '[Thesis topic]', '[Experience]'],
+    title: 'NeuroAI Curriculum Specialist / Team Mentor',
+    place: 'Neuromatch',
+    dates: 'Jan 2025 to Sep 2025',
+    text: 'Developing and revising the 2025 NeuroAI course.',
+    gained: ['Interactive Python tutorials', 'Biologically plausible learning', 'Linking theory to practice'],
   },
   {
-    title: '[Degree]',
-    place: '[University]',
-    dates: '[Year] to [year]',
-    text: '[A line about the course or thesis.]',
-    gained: ['[Subject]', '[Skill]'],
+    title: 'Postdoctoral Fellow in Neuroscience & AI (NeuroAI)',
+    place: 'Alberta Machine Intelligence Institute',
+    dates: 'Oct 2022 to Nov 2024',
+    text: 'Studying alignment between digital and biological systems.',
+    gained: ['Multimodal foundation models', 'Robustness and interpretability', 'Teaching graduate courses', 'Mentoring 12 students'],
+  },
+  {
+    title: 'PhD in Deep Learning & Cognitive Neuroscience',
+    place: 'University of Birmingham',
+    dates: 'Aug 2017 to Nov 2022',
+    text: 'Research on the intersection of AI and neuroscience.',
+    gained: ['Deep learning', 'Cognitive neuroscience', 'ACL 2022 paper on EEG decoding'],
+  },
+  {
+    title: 'Software Engineer Intern',
+    place: 'Google Brain (Language Team)',
+    dates: 'Sep 2018 to Jan 2019',
+    text: 'Decoding human brain data with large recurrent and Transformer-based models.',
+    gained: ['Multi-GPU training', 'Hybrid RNN/LSTM and CNN models', 'MLOps', 'Test-driven development'],
+  },
+  {
+    title: "Master's in Cognition and Computing",
+    place: 'University of Copenhagen',
+    dates: 'Aug 2015 to Aug 2017',
+    gained: ['[What you gained here]'],
+  },
+  {
+    title: "Master's in Language Technology",
+    place: 'University of Iceland / Reykjavík',
+    dates: 'Aug 2013 to Aug 2015',
+    gained: ['[What you gained here]'],
+  },
+  {
+    title: "Bachelor's in Linguistics",
+    place: 'Bangor University',
+    dates: 'Sep 2010 to Jul 2013',
+    gained: ['[What you gained here]'],
   },
 ];
 
-export const misc = '[Anything else: this space is open.]';
+export const misc: { title: string; text: string }[] = [
+  { title: 'Languages', text: 'English (native), Italian (advanced), Icelandic (intermediate) and French (intermediate).' },
+  { title: 'Reviewing', text: 'Regular reviewer for ACL, EMNLP, NeurIPS, ICLR and Cosyne, and for journals including TMLR, Nature Computational Science and Nature Machine Intelligence.' },
+];

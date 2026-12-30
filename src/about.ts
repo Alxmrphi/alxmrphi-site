@@ -4,6 +4,11 @@
 // Logos are shown as circles, so use a square picture with nothing important in the corners.
 import type { ImageMetadata } from 'astro';
 import amii from './assets/about/amii.png';
+import aiPractitioner from './assets/about/aws-ai-practitioner.png';
+import cloudPractitioner from './assets/about/aws-cloud-practitioner.png';
+import genAiDeveloper from './assets/about/aws-genai-developer.png';
+import mlEngineer from './assets/about/aws-machine-learning-engineer.png';
+import solutionsArchitect from './assets/about/aws-solutions-architect.png';
 import bellIntegration from './assets/about/bell-integration.png';
 import birmingham from './assets/about/birmingham.png';
 import copenhagen from './assets/about/copenhagen.png';
@@ -19,11 +24,26 @@ export const interests: { title: string; text: string }[] = [
 ];
 
 export const certifications: { title: string; date?: string; verify?: string; badge?: ImageMetadata; inProgress?: boolean }[] = [
-  { title: 'AWS Machine Learning Engineer', date: 'September 2026' },
-  { title: 'AWS AI Practitioner', date: 'October 2025' },
-  { title: 'AWS Cloud Practitioner', date: 'September 2025' },
-  { title: 'AWS Solutions Architect Associate', inProgress: true },
-  { title: 'AWS GenAI Developer Professional', inProgress: true },
+  {
+    title: 'AWS Machine Learning Engineer Associate',
+    date: 'September 2026',
+    badge: mlEngineer,
+    verify: 'https://www.credly.com/badges/98ab143a-0ba3-4368-a293-2528f93865a1/linked_in_profile',
+  },
+  {
+    title: 'AWS AI Practitioner',
+    date: 'October 2025',
+    badge: aiPractitioner,
+    verify: 'https://www.credly.com/badges/599c7e44-cac7-4cff-9c43-1bb1c1e58ace/linked_in_profile',
+  },
+  {
+    title: 'AWS Cloud Practitioner',
+    date: 'September 2025',
+    badge: cloudPractitioner,
+    verify: 'https://www.credly.com/badges/ad864622-ed62-4a98-a955-327cce1fa463/linked_in_profile',
+  },
+  { title: 'AWS Solutions Architect Associate', badge: solutionsArchitect, inProgress: true },
+  { title: 'AWS Generative AI Developer Professional', badge: genAiDeveloper, inProgress: true },
 ];
 
 /** Most recent first, by end date. The first one gets the biggest circle. */

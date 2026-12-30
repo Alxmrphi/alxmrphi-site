@@ -1,6 +1,6 @@
 ---
 import { topicName } from '../topics';
-import { formatDate } from '../lib/posts';
+import { formatDate, isoDate } from '../lib/posts';
 const { heading, posts } = Astro.props;
 ---
 <div class="lines">
@@ -11,7 +11,7 @@ const { heading, posts } = Astro.props;
       <h2><a href={`/posts/${id}/`}>{data.title}</a></h2>
       <p>{data.description}</p>
       <p class="meta">
-        {data.date && <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>}
+        {data.date && <time datetime={isoDate(data)}>{formatDate(data)}</time>}
         <a href={`/topics/${data.topic}/`}>{topicName(data.topic)}</a>
       </p>
     </>

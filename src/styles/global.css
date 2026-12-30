@@ -82,3 +82,44 @@ code { font-family: var(--mono); font-size: 0.9em; }
   .lines > * { margin-left: 1.75rem; }
   .lines > *::before { right: calc(100% + 0.6rem); }
 }
+
+/* Pictures in posts */
+.lines img { display: block; max-width: 100%; max-height: 38rem; width: auto; height: auto; border-radius: 6px; }
+
+/* Videos: a cover picture that links to YouTube, with its title underneath. In Markdown:
+   [![](../../assets/news/cover.jpg) Title](https://www.youtube.com/watch?v=ID) */
+.lines a[href*='youtube.com/watch']:has(img), .video {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0 0.9rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--deep);
+  text-decoration: none;
+}
+.lines a[href*='youtube.com/watch'] img, .video iframe {
+  display: block;
+  width: calc(100% + 1.8rem);
+  max-width: none;
+  max-height: none;
+  margin: 0 -0.9rem 0.6rem;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.video a { text-decoration: none; }
+/* The play button, centred on the picture */
+.lines a[href*='youtube.com/watch']:has(img)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 16 / 9;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 52'%3E%3Crect width='72' height='52' rx='13' fill='%2305172e' fill-opacity='.88'/%3E%3Cpath d='M28 14v24l21-12z' fill='%23e6eef5'/%3E%3C/svg%3E") center / 4.5rem no-repeat;
+}
+.lines a[href*='youtube.com/watch']:has(img):hover::before { background-color: rgb(143 211 255 / 0.12); }
+
+/* A GitHub link with its logo */
+.lines a[href*='github.com']:has(img) { display: inline-flex; align-items: center; gap: 0.6rem; }
+.lines a[href*='github.com'] img { width: 1.75rem; border-radius: 0; }

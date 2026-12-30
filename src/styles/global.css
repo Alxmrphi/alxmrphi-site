@@ -1,5 +1,6 @@
-@import '@fontsource-variable/mona-sans/wdth.css';
-@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource/selawik/400.css';
+@import '@fontsource/selawik/600.css';
+@import '@fontsource-variable/cascadia-code/wght.css';
 
 :root {
   color-scheme: dark;
@@ -14,8 +15,10 @@
   --rule: #2d6267;
   --red: #ff5a4f; /* the "Al" in the banner */
   --banner: 4rem;
-  --sans: 'Mona Sans Variable', Arial, Helvetica, sans-serif;
-  --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  --sans: Selawik, 'Segoe UI', system-ui, sans-serif; /* sidebar, tabs and buttons */
+  --mono: 'Cascadia Code Variable', Consolas, Menlo, monospace; /* code and line numbers */
+  --title: var(--mono); /* name and headings */
+  --read: var(--sans); /* post text */
   --bar: 2.75rem; /* tab bar height */
   --top: calc(var(--banner) + var(--bar));
   --status: 1.625rem; /* status bar height */
@@ -32,6 +35,8 @@
     --stroke: 26px;
   }
 }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.125rem; }
 body {
   margin: 0;
   background: var(--blue);
@@ -42,7 +47,7 @@ a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 /* Page content, numbered down the side like lines in an editor. */
-.lines { counter-reset: line; max-width: 44rem; }
+.lines { counter-reset: line; max-width: 44rem; font-family: var(--read); }
 .lines > * { position: relative; margin-left: 2.75rem; overflow-wrap: break-word; }
 .lines > *::before {
   counter-increment: line;
@@ -54,8 +59,8 @@ a { color: var(--accent); }
   font: 0.8125rem/1 var(--mono);
   top: 0.45em;
 }
-h1, h2, h3 { line-height: 1.25; text-wrap: balance; font-stretch: 112%; scroll-margin-top: calc(var(--top) + 1rem); }
-h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; font-family: var(--title); font-weight: 400; scroll-margin-top: calc(var(--top) + 1rem); }
+h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
 
 /* The line under the pointer */
 .lines > .current { background: rgb(143 211 255 / 0.05); }
@@ -70,6 +75,8 @@ h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); }
   font: 0.9rem/1.6 var(--mono);
 }
 .lines > .astro-code::before { content: none; }
+code { font-family: var(--mono); font-size: 0.9em; }
+.astro-code code { font: inherit; }
 @media (max-width: 960px) {
   .lines > * { margin-left: 1.75rem; }
   .lines > *::before { right: calc(100% + 0.6rem); }

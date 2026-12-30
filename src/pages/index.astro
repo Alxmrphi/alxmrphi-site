@@ -4,6 +4,6 @@ import Feed from '../components/Feed.astro';
 import { getPosts } from '../lib/posts';
 const posts = (await getPosts()).filter((p) => p.data.date);
 ---
-<Editor openTopic={posts[0]?.data.topic} facts={[`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`]}>
+<Editor facts={[`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`]}>
   <Feed posts={posts} />
 </Editor>

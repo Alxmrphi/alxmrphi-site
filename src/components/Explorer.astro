@@ -77,12 +77,21 @@ const outline = headings.filter((h) => h.depth === 2 || h.depth === 3);
     const save = (key, value) => { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch {} };
 
     const folders = all('[data-folder]');
-    const wasOpen = load('folders') ?? [];
+    // Only folders the visitor opens are remembered, not the one a page opens for itself.
+    let opened = load('openedFolders') ?? [];
     for (const folder of folders) {
-      if (wasOpen.includes(folder.dataset.folder)) folder.open = true;
-      folder.addEventListener('toggle', () => save('folders', folders.filter((f) => f.open).map((f) => f.dataset.folder)));
+      const name = folder.dataset.folder;
+      if (opened.includes(name)) folder.open = true;
+      folder.querySelector('summary').onclick = () => {
+        opened = opened.filter((n) => n !== name);
+        if (!folder.open) opened.push(name); // the click is about to open it
+        save('openedFolders', opened);
+      };
     }
-    nav.querySelector('.collapse').onclick = () => folders.forEach((f) => (f.open = false));
+    nav.querySelector('.collapse').onclick = () => {
+      folders.forEach((f) => (f.open = false));
+      save('openedFolders', (opened = []));
+    };
 
     // Pressing the icon of the view you are in hides the sidebar, as in VS Code.
     let view;

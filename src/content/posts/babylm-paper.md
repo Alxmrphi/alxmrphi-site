@@ -1,5 +1,5 @@
 ---
-title: "My first last-author paper"
+title: "Accepted paper at EMNLP / CoNLL BabyLM challenge"
 description: "Accepted to EMNLP / CoNLL as part of the BabyLM challenge."
 date: 2024-10-20
 topic: news

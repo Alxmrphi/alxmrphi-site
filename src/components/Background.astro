@@ -1,0 +1,31 @@
+---
+// Dark blue page with a dark green edge. The line where they meet carries the inscription.
+import { oghamStrokes } from '../lib/ogham';
+const { strokes, length } = oghamStrokes('intleacht shaorga');
+const pad = 1.2;
+---
+<div class="background" aria-hidden="true">
+  <svg viewBox={`-1 ${-(length + pad)} 2 ${length + pad * 2}`} preserveAspectRatio="none">
+    {strokes.map((s) => <line {...s} />)}
+  </svg>
+</div>
+<style>
+  .background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to right, var(--blue) var(--edge), var(--green) var(--edge));
+  }
+  svg {
+    position: absolute;
+    top: 0;
+    left: calc(var(--edge) - var(--stroke));
+    width: calc(var(--stroke) * 2);
+    height: 100%;
+  }
+  line {
+    stroke: var(--mark);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+</style>

@@ -1,3 +1,6 @@
+---
+import Background from '../components/Background.astro';
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,7 +9,38 @@
     <title>My site</title>
   </head>
   <body>
-    <h1>My site</h1>
-    <p>Placeholder page. The design comes later.</p>
+    <Background />
+    <main>
+      <h1>My site</h1>
+      <p>Placeholder text. The latest posts will go here.</p>
+    </main>
   </body>
 </html>
+<style is:global>
+  :root {
+    color-scheme: dark;
+    --blue: #08203d;
+    --green: #0a3b3e;
+    --mark: #34708a;
+    --text: #e6eef5;
+    --edge: 76%; /* where blue meets green */
+    --stroke: 84px; /* length of a full Ogham stroke */
+  }
+  @media (max-width: 700px) {
+    :root {
+      --edge: 87%;
+      --stroke: 30px;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--blue);
+    color: var(--text);
+    font: 1.0625rem/1.6 system-ui, sans-serif;
+  }
+  main {
+    box-sizing: border-box;
+    width: calc(var(--edge) - var(--stroke));
+    padding: clamp(1.5rem, 6vw, 5rem);
+  }
+</style>

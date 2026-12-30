@@ -1,0 +1,77 @@
+---
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Editor from '../../layouts/Editor.astro';
+import History from '../../components/History.astro';
+import { interests, certifications, history, misc } from '../../about';
+const post = await getEntry('posts', 'about-me');
+const { Content } = await render(post);
+const headings = ['Interests', 'Certifications', 'History', 'Misc'].map((text) => ({ depth: 2, slug: text.toLowerCase(), text }));
+---
+<Editor title={post.data.title} tab="about-me.md" openTopic="about-me" currentPost="about-me" headings={headings}
+  facts={['Placeholder content']}>
+  <div class="frame"><article class="lines about">
+    <h1>{post.data.title}</h1>
+    <Content />
+
+    <div class="split">
+      <section>
+        <h2 id="interests">Interests</h2>
+        <ul class="interests">{interests.map((interest) => <li>{interest}</li>)}</ul>
+      </section>
+      <section>
+        <h2 id="certifications">Certifications</h2>
+        <ul class="certs">
+          {certifications.map(({ title, verify, badge, inProgress }) => (
+            <li class:list={{ inProgress }}>
+              {badge ? <Image src={badge} alt="" width={144} /> : (
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" /></svg>
+              )}
+              <div>
+                {title}
+                {inProgress ? <small>Working towards</small> : verify ? <a href={verify}>Verify</a> : <small>[Verification link]</small>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <h2 id="history">History</h2>
+    <History entries={history} />
+
+    <h2 id="misc">Misc</h2>
+    <p>{misc}</p>
+  </article></div>
+</Editor>
+<style>
+  .frame { max-width: 62rem; container-type: inline-size; }
+  .about { max-width: none; }
+  .about > :global(p) { max-width: 44rem; }
+  .about > h2 { margin-top: 4.5rem; }
+  /* Only the line of text under the pointer lights up, not these big blocks. */
+  .about > :global(:is(.split, .history).current) { background: none; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 3.5rem; }
+  .split section { padding-right: 2.5rem; }
+  .split section + section { padding: 0 0 0 2.5rem; border-left: 1px solid var(--mark); }
+  .split h2 { margin: 0 0 1rem; }
+  ul { margin: 0; padding: 0; }
+  .interests { padding-left: 1.15rem; }
+  .interests li { padding: 0.2rem 0 0.2rem 0.25rem; }
+  .interests li::marker { color: var(--accent); }
+  .certs { display: grid; gap: 1.1rem; list-style: none; }
+  .certs li { display: flex; align-items: center; gap: 1rem; line-height: 1.4; }
+  .certs svg, .certs img { flex: none; width: 4rem; height: 4rem; object-fit: contain; }
+  .certs path { fill: var(--deep); stroke: var(--accent); stroke-width: 1.5; }
+  .certs small, .certs a { display: block; font-size: 0.9375rem; }
+  .certs small { color: var(--soft); }
+  .inProgress img { opacity: 0.45; filter: grayscale(1); }
+  .inProgress path { stroke: var(--mark); stroke-dasharray: 3 2.5; }
+
+  @container (max-width: 45rem) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .split section { padding: 0 0 2rem; }
+    .split section + section { padding: 2rem 0 0; border: 0; border-top: 1px solid var(--mark); }
+  }
+</style>

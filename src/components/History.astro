@@ -1,0 +1,154 @@
+---
+// The timeline: a big circle for each job or degree, with smaller circles branching off for what came out of it.
+import { Image } from 'astro:assets';
+const { entries } = Astro.props;
+
+// Sizes in rem. Branches start at the centre of the big circle and fan out, the middle ones furthest.
+const column = 11; // width of the column holding the big circles
+const row = 3.25; // height of one small circle's row
+const dot = 1.75; // small circle
+const fan = (count: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const middle = (count - 1) / 2;
+    const off = middle ? (i - middle) / middle : 0;
+    const x = 4.25 - 2.5 * off * off; // gap between the column and the small circle
+    const endX = column / 2 + x + dot / 2;
+    const y = (i + 0.5) * row;
+    const midY = (count * row) / 2;
+    return { x, d: `M0 ${midY}C${endX * 0.6} ${midY} ${endX * 0.55} ${y} ${endX} ${y}` };
+  });
+---
+<ol class="history" style={`--column: ${column}rem; --row: ${row}rem; --dot: ${dot}rem`}>
+  {entries.map(({ title, place, dates, text, logo, gained }) => {
+    const branches = fan(gained.length);
+    const width = column / 2 + 4.25 + dot;
+    const height = gained.length * row;
+    return (
+      <li class="entry">
+        <div class="text">
+          <h3>{title}</h3>
+          <p class="place">{place}</p>
+          <p class="dates">{dates}</p>
+          <p>{text}</p>
+        </div>
+        <div class:list={['circle', { filled: logo }]}>
+          {logo ? <Image src={logo} alt="" width={240} /> : <span>[Logo]</span>}
+        </div>
+        <div class="gained">
+          <svg viewBox={`0 0 ${width} ${height}`} style={`width: ${width}rem; height: ${height}rem`} aria-hidden="true">
+            {branches.map(({ d }) => <path d={d} pathLength="1" />)}
+          </svg>
+          <ul>
+            {gained.map((item, i) => <li style={`--x: ${branches[i].x}rem`}>{item}</li>)}
+          </ul>
+        </div>
+      </li>
+    );
+  })}
+</ol>
+<style>
+  .history, ul { margin-block: 0; padding: 0; list-style: none; }
+  .history { padding-top: 1rem; }
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--column) minmax(0, 1fr);
+    align-items: center;
+    padding-bottom: 4.5rem;
+    --size: 8rem;
+  }
+  .entry:first-child { --size: 11rem; }
+  .entry:last-child { padding-bottom: 1rem; }
+  /* The line down the middle, running from each big circle to the next */
+  .entry:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 40%;
+    left: calc(50% - 1px);
+    height: 100%;
+    border-left: 2px solid var(--mark);
+  }
+
+  .circle {
+    grid-area: 1 / 2;
+    z-index: 1;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--size);
+    height: var(--size);
+    border: 2px solid var(--mark);
+    border-radius: 50%;
+    background: var(--deep);
+    color: var(--soft);
+    font: 0.875rem var(--mono);
+  }
+  .entry:first-child .circle { border: 3px solid var(--accent); }
+  /* Logos sit on a light circle, since most are drawn for white paper. */
+  .circle.filled { background: #fff; }
+  .circle img { width: 68%; height: 68%; object-fit: contain; }
+
+  .text { grid-area: 1 / 1; padding-right: 1.5rem; text-align: right; }
+  .text p { margin: 0.35rem 0 0; }
+  h3 { margin: 0; }
+  .text .place { margin-top: 0.15rem; color: var(--accent); }
+  .text .dates { margin-top: 0; color: var(--soft); font-size: 0.9375rem; }
+
+  .gained { grid-area: 1 / 3; position: relative; }
+  svg { position: absolute; top: 0; left: calc(var(--column) / -2); overflow: visible; }
+  path { fill: none; stroke: var(--mark); stroke-width: 0.11; stroke-dasharray: 1; }
+  .gained li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    height: var(--row);
+    padding-left: var(--x);
+    line-height: 1.25;
+  }
+  .gained li::before {
+    content: '';
+    flex: none;
+    z-index: 1;
+    box-sizing: border-box;
+    width: var(--dot);
+    height: var(--dot);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--deep);
+  }
+
+  /* Every second entry is mirrored. */
+  .entry:nth-child(even) .text { grid-column: 3; padding: 0 0 0 1.5rem; text-align: left; }
+  .entry:nth-child(even) .gained { grid-column: 1; }
+  .entry:nth-child(even) svg { left: auto; right: calc(var(--column) / -2); transform: scaleX(-1); }
+  .entry:nth-child(even) .gained li { flex-direction: row-reverse; padding: 0 var(--x) 0 0; text-align: right; }
+
+  /* Narrow: circles down the left, everything else to their right. */
+  @container (max-width: 45rem) {
+    .entry, .entry:first-child { --size: 4.5rem; }
+    .entry:first-child { --size: 5.5rem; }
+    .entry { grid-template-columns: 5.5rem minmax(0, 1fr); align-items: start; padding-bottom: 3rem; }
+    .entry:not(:last-child)::after, .entry:last-child::after { content: ''; position: absolute; z-index: -1; top: 1rem; left: calc(2.75rem - 1px); border-left: 2px solid var(--mark); }
+    .entry:last-child::after { bottom: 2.25rem; }
+    .circle { grid-area: 1 / 1; font-size: 0.75rem; }
+    .entry .text, .entry:nth-child(even) .text { grid-area: 1 / 2; padding: 0.35rem 0 0.75rem 1rem; text-align: left; }
+    .entry .gained, .entry:nth-child(even) .gained { grid-area: 2 / 1 / 3 / 3; padding-left: 2.75rem; }
+    svg { display: none; }
+    .gained li, .entry:nth-child(even) .gained li { flex-direction: row; height: 2.5rem; padding: 0; text-align: left; }
+    .gained li::before { width: 1.25rem; height: 1.25rem; margin-left: -0.65rem; }
+    .gained li::after { content: ''; order: -1; width: 3.75rem; border-top: 2px solid var(--mark); }
+  }
+
+  /* The branches grow out as each entry scrolls into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .entry { view-timeline: --entry; }
+      path { animation: grow linear both; }
+      /* Kept apart: the build merges a timeline into the line above in a form browsers reject. */
+      .gained path { animation-timeline: --entry; animation-range: entry 40% entry calc(100% + 8rem); }
+    }
+  }
+  @keyframes grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>

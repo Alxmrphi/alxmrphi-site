@@ -4,7 +4,8 @@ import Editor from '../../layouts/Editor.astro';
 import { topicName } from '../../topics';
 import { getPosts, formatDate } from '../../lib/posts';
 export async function getStaticPaths() {
-  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+  // About Me has its own page, about-me.astro.
+  return (await getPosts()).filter((post) => post.id !== 'about-me').map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
 const { title, date, topic } = post.data;

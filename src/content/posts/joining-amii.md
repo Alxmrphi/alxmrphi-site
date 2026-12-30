@@ -1,5 +1,5 @@
 ---
-title: "Joining Amii, and a three-minute thesis"
+title: "I joined Amii (Postdoctoral Research Fellow)"
 description: "I started as a postdoctoral research fellow at the University of Alberta / Amii."
 date: 2022-10-01
 monthOnly: true

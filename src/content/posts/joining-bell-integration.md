@@ -1,5 +1,5 @@
 ---
-title: "I joined Bell Integration"
+title: "I joined Bell Integration (GenAI Technical Trainer)"
 description: "A new role as a Machine Learning Technical Trainer."
 date: 2025-03-01
 topic: news

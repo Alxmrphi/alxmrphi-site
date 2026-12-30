@@ -1,5 +1,5 @@
 ---
-title: "I joined Decoded"
+title: "I joined Decoded (Senior AI & ML Instructor)"
 description: "A new role as Senior AI & ML Instructor"
 date: 2026-02-01
 topic: news

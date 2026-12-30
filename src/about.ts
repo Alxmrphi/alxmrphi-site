@@ -101,20 +101,20 @@ export const history: { title: string; place: string; dates: string; text?: stri
     place: 'University of Copenhagen',
     logo: copenhagen,
     dates: 'Aug 2015 to Aug 2017',
-    gained: ['[What you gained here]'],
+    gained: ['Using AI to read fMRI scans', 'Vision & language AI models', 'Discrete maths (TA)', 'Statistical and data processing'],
   },
   {
     title: "Master's in Language Technology",
     place: 'University of Iceland / Reykjavík',
     logo: iceland,
     dates: 'Aug 2013 to Aug 2015',
-    gained: ['[What you gained here]'],
+    gained: ['AI for low-resource languages', 'AI for speech applications', 'Data structures & algorithms', 'Programming and AI'],
   },
   {
     title: "Bachelor's in Linguistics",
     place: 'Bangor University',
     dates: 'Sep 2010 to Jul 2013',
-    gained: ['[What you gained here]'],
+    gained: ['Language in the brain', 'Computational linguistics', 'Language representation in the brain'],
   },
 ];
 

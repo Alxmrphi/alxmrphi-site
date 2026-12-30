@@ -8,7 +8,10 @@
   --soft: #9dbccd; /* dates, line numbers, icons */
   --accent: #8fd3ff; /* links */
   --rule: #2d6267;
+  --red: #ff5a4f; /* the "Al" in the banner */
+  --banner: 4rem;
   --bar: 2.75rem; /* tab bar height */
+  --top: calc(var(--banner) + var(--bar));
   --edge: 22rem; /* width of the green side, where it meets the blue */
   --stroke: 84px; /* length of a full Ogham stroke */
 }

@@ -6,7 +6,7 @@ const { openTopic, currentPost } = Astro.props;
 const posts = await getPosts();
 ---
 <nav id="explorer" popover aria-label="Posts by topic">
-  <p>My site</p>
+  <p>Menu</p>
   {topics.map((topic) => (
     <details open={topic.slug === openTopic}>
       <summary>
@@ -30,7 +30,7 @@ const posts = await getPosts();
 <style>
   nav {
     position: fixed;
-    inset: var(--bar) auto 0 0;
+    inset: var(--top) auto 0 0;
     display: block;
     box-sizing: border-box;
     width: calc(var(--edge) - var(--stroke) - 0.75rem);
@@ -61,7 +61,7 @@ const posts = await getPosts();
   svg { flex: none; width: 1rem; height: 1.2rem; fill: none; stroke: var(--soft); stroke-width: 1.2; }
   details[open] > summary .chevron { transform: rotate(90deg); }
 
-  /* On small screens the tree is a panel opened by the Files button. */
+  /* On small screens the tree is a panel opened by the Menu button. */
   @media (max-width: 960px) {
     nav { width: min(19rem, 85vw); padding: 1rem; background: var(--green); font-size: 1rem; }
     nav:not(:popover-open) { display: none; }

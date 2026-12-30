@@ -23,7 +23,7 @@
   --top: calc(var(--banner) + var(--bar));
   --status: 1.625rem; /* status bar height */
   --strip: 3rem; /* icon strip width */
-  --tree: 9.25rem; /* file tree width */
+  --tree: 11rem; /* file tree width */
   --stroke: 40px; /* length of a full Ogham stroke */
   --edge: calc(var(--strip) + var(--tree) + 0.5rem + var(--stroke)); /* width of the green side */
 }

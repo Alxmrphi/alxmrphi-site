@@ -32,7 +32,7 @@ const fan = (count: number) =>
           {text && <p>{text}</p>}
         </div>
         <div class:list={['circle', { filled: logo }]}>
-          {logo ? <Image src={logo} alt="" width={240} /> : <span>[Logo]</span>}
+          {logo ? <Image src={logo} alt="" width={384} height={384} fit="cover" /> : <span>[Logo]</span>}
         </div>
         <div class="gained">
           <svg viewBox={`0 0 ${width} ${height}`} style={`width: ${width}rem; height: ${height}rem`} aria-hidden="true">
@@ -86,9 +86,9 @@ const fan = (count: number) =>
     font: 0.875rem var(--mono);
   }
   .entry:first-child .circle { border: 3px solid var(--accent); }
-  /* Logos sit on a light circle, since most are drawn for white paper. */
-  .circle.filled { background: #fff; }
-  .circle img { width: 68%; height: 68%; object-fit: contain; }
+  .entry:first-child .circle.filled { border: 0; outline: 3px solid var(--accent); outline-offset: 5px; }
+  .circle.filled { overflow: hidden; border: 0; background: #fff; }
+  .circle img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   .text { grid-area: 1 / 1; padding-right: 1.5rem; text-align: right; }
   .text p { margin: 0.35rem 0 0; }

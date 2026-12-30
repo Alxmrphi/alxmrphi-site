@@ -1,0 +1,62 @@
+---
+// The home page: the newest posts in full, then the rest as a short list.
+import { render } from 'astro:content';
+import { topicName } from '../topics';
+import { formatDate, isoDate } from '../lib/posts';
+
+const inFull = 12; // how many posts to show in full
+
+const { posts } = Astro.props;
+const newest = await Promise.all(
+  posts.slice(0, inFull).map(async (post) => ({ ...post, Content: (await render(post)).Content })),
+);
+const older = posts.slice(inFull);
+---
+<div class="lines feed">
+  <h1>Latest posts</h1>
+  {posts.length === 0 && <p>First posts coming soon.</p>}
+  {newest.map(({ id, data, Content }) => (
+    <>
+      <hr />
+      <h2 class="title"><a href={`/posts/${id}/`}>{data.title}</a></h2>
+      <p class="meta">
+        <time datetime={isoDate(data)}>{formatDate(data)}</time>
+        <a href={`/topics/${data.topic}/`}>{topicName(data.topic)}</a>
+      </p>
+      <Content />
+    </>
+  ))}
+  {older.length > 0 && (
+    <>
+      <hr />
+      <h2>Older posts</h2>
+      {older.map(({ id, data }) => (
+        <p class="older">
+          <time datetime={isoDate(data)}>{formatDate(data)}</time>
+          <a href={`/posts/${id}/`}>{data.title}</a>
+        </p>
+      ))}
+    </>
+  )}
+</div>
+<script>import '../scripts/videos';</script>
+<style>
+  h1 { font-size: 1.125rem; color: var(--soft); }
+  .feed > h1::before { top: 0.35em; }
+  hr { height: 0; margin-block: 2.75rem; border: 0; border-top: 1px solid var(--rule); }
+  h1 + hr { margin-block: 1.25rem 2rem; }
+  .feed > hr::before { content: none; counter-increment: none; }
+  .title { margin-block: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .feed > .title::before { top: 0.9em; }
+  .title a { text-decoration: none; }
+  .title a:hover { text-decoration: underline; }
+  .meta { margin-block: 0.5rem 1.25rem; }
+  .older { display: flex; gap: 1rem; margin-block: 0.6rem 0; }
+  .older time { flex: none; width: 9.5rem; color: var(--soft); }
+  .older a { text-decoration: none; }
+  .older a:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    .older { display: block; }
+    .older time { display: block; font-size: 0.9375rem; }
+  }
+</style>

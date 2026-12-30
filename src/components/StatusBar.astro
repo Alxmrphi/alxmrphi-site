@@ -11,7 +11,7 @@ const { place, facts } = Astro.props;
 <script is:inline>
   {
     // The line under the pointer is the current line.
-    const lines = [...document.querySelectorAll('main .lines > :not(.astro-code)')];
+    const lines = [...document.querySelectorAll('main .lines > :not(.astro-code, hr)')];
     const label = document.querySelector('footer .line');
     let last;
     document.querySelector('main').onpointerover = (e) => {

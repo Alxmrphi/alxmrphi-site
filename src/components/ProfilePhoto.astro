@@ -1,0 +1,22 @@
+---
+// The round photo beside the name. Save a photo as src/assets/profile.jpg (or .jpeg, .png, .webp)
+// and it replaces the smiley face. Astro crops it to a square and shrinks it.
+import { Image } from 'astro:assets';
+const [photo] = Object.values(import.meta.glob('../assets/profile.{jpg,jpeg,png,webp}', { eager: true, import: 'default' }));
+---
+{photo ? (
+  <Image src={photo} alt="" width={96} height={96} fit="cover" loading="eager" />
+) : (
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="24" />
+    <path d="M17 18v3M31 18v3M14.5 28c2 4.5 5.5 6.5 9.5 6.5s7.5-2 9.5-6.5" />
+  </svg>
+)}
+<style>
+  img, svg { flex: none; display: block; width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; }
+  circle { fill: var(--accent); }
+  path { fill: none; stroke: var(--deep); stroke-width: 3; stroke-linecap: round; }
+  @media (max-width: 960px) {
+    img, svg { width: 2.5rem; height: 2.5rem; }
+  }
+</style>

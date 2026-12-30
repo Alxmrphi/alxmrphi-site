@@ -1,5 +1,5 @@
 // Everything on the About Me page except the opening lines, which are in content/posts/about-me.md.
-// Text in [square brackets] is a placeholder. To add a picture, save it in src/assets/about/, import it
+// To add a picture, save it in src/assets/about/, import it
 // at the top of this file (like the logos below) and set `logo` or `badge` to it.
 // Logos are shown as circles, so use a square picture with nothing important in the corners.
 import type { ImageMetadata } from 'astro';
@@ -9,6 +9,7 @@ import cloudPractitioner from './assets/about/aws-cloud-practitioner.png';
 import genAiDeveloper from './assets/about/aws-genai-developer.png';
 import mlEngineer from './assets/about/aws-machine-learning-engineer.png';
 import solutionsArchitect from './assets/about/aws-solutions-architect.png';
+import bangor from './assets/about/bangor.png';
 import bellIntegration from './assets/about/bell-integration.png';
 import birmingham from './assets/about/birmingham.png';
 import copenhagen from './assets/about/copenhagen.png';
@@ -113,8 +114,9 @@ export const history: { title: string; place: string; dates: string; text?: stri
   {
     title: "Bachelor's in Linguistics",
     place: 'Bangor University',
+    logo: bangor,
     dates: 'Sep 2010 to Jul 2013',
-    gained: ['Language in the brain', 'Computational linguistics', 'Language representation in the brain'],
+    gained: ['Language in the brain', 'Computational linguistics', 'Statistical language analysis'],
   },
 ];
 

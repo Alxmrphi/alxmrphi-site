@@ -9,7 +9,7 @@ const { Content } = await render(post);
 const headings = ['Interests', 'Certifications', 'History', 'Misc'].map((text) => ({ depth: 2, slug: text.toLowerCase(), text }));
 ---
 <Editor title={post.data.title} tab="about-me.md" openTopic="about-me" currentPost="about-me" headings={headings}
-  facts={['Draft']}>
+  facts={['Markdown']}>
   <div class="frame"><article class="lines about">
     <h1>{post.data.title}</h1>
     <Content />

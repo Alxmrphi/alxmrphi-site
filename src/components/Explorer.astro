@@ -30,13 +30,13 @@ const posts = await getPosts();
 <style>
   nav {
     position: fixed;
-    inset: var(--bar) 0 0 calc(var(--edge) + var(--stroke) + 0.75rem);
+    inset: var(--bar) auto 0 0;
     display: block;
     box-sizing: border-box;
-    width: auto;
+    width: calc(var(--edge) - var(--stroke) - 0.75rem);
     height: auto;
     margin: 0;
-    padding: 1rem 0.5rem 1rem 0;
+    padding: 1rem 0 1rem 0.75rem;
     border: 0;
     overflow-y: auto;
     background: none;
@@ -63,7 +63,7 @@ const posts = await getPosts();
 
   /* On small screens the tree is a panel opened by the Files button. */
   @media (max-width: 960px) {
-    nav { left: auto; width: min(19rem, 85vw); padding: 1rem; background: var(--green); font-size: 1rem; }
+    nav { width: min(19rem, 85vw); padding: 1rem; background: var(--green); font-size: 1rem; }
     nav:not(:popover-open) { display: none; }
     nav::backdrop { background: rgb(0 0 0 / 0.45); }
     summary, a { padding-block: 0.65rem; }

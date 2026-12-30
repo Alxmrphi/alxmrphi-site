@@ -1,5 +1,5 @@
 ---
-// The editor frame around every page: tabs on top, page on the left, file tree on the right.
+// The editor frame around every page: tabs on top, file tree on the left, page on the right.
 import '../styles/global.css';
 import Background from '../components/Background.astro';
 import Explorer from '../components/Explorer.astro';
@@ -15,9 +15,9 @@ const { title, tab, openTopic, currentPost } = Astro.props;
   <body>
     <Background />
     <header>
+      <button popovertarget="explorer">Files</button>
       <a href="/" aria-current={tab ? undefined : 'page'}>Latest posts</a>
       {tab && <span class="tab">{tab}</span>}
-      <button popovertarget="explorer">Files</button>
     </header>
     <main><slot /></main>
     <Explorer openTopic={openTopic} currentPost={currentPost} />
@@ -30,7 +30,7 @@ const { title, tab, openTopic, currentPost } = Astro.props;
     z-index: 1;
     display: flex;
     box-sizing: border-box;
-    width: var(--edge);
+    margin-left: var(--edge);
     height: var(--bar);
     background: var(--deep);
     font-size: 0.875rem;
@@ -48,15 +48,14 @@ const { title, tab, openTopic, currentPost } = Astro.props;
   button { display: none; }
   main {
     box-sizing: border-box;
-    width: calc(var(--edge) - var(--stroke));
+    margin-left: calc(var(--edge) + var(--stroke));
     padding: clamp(1.5rem, 4vw, 3.5rem) clamp(0.75rem, 3vw, 3rem) 6rem;
   }
   @media (max-width: 960px) {
-    header { width: 100%; }
+    header { margin-left: 0; }
     button {
       display: block;
       flex: none;
-      margin-left: auto;
       border: 0;
       background: var(--green);
       color: var(--text);

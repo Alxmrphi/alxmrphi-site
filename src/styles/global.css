@@ -9,12 +9,12 @@
   --accent: #8fd3ff; /* links */
   --rule: #2d6267;
   --bar: 2.75rem; /* tab bar height */
-  --edge: calc(100% - 22rem); /* where blue meets green */
+  --edge: 22rem; /* width of the green side, where it meets the blue */
   --stroke: 84px; /* length of a full Ogham stroke */
 }
 @media (max-width: 960px) {
   :root {
-    --edge: calc(100% - 36px);
+    --edge: 36px;
     --stroke: 26px;
   }
 }

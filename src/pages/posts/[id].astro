@@ -8,13 +8,13 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { title, date, topic } = post.data;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 ---
-<Editor title={title} tab={title} openTopic={topic} currentPost={post.id}>
+<Editor title={title} tab={`${post.id}.md`} openTopic={topic} currentPost={post.id} headings={headings}>
   <article class="lines">
     <h1>{title}</h1>
     <p class="meta">
-      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+      {date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>}
       <a href={`/topics/${topic}/`}>{topicName(topic)}</a>
     </p>
     <Content />

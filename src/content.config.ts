@@ -8,7 +8,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    date: z.coerce.date(),
+    date: z.coerce.date().optional(), // pages without a date stay out of Latest posts
     topic: z.enum(topics.map((t) => t.slug)),
   }),
 });

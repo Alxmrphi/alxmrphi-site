@@ -3,7 +3,8 @@
 import '../styles/global.css';
 import Background from '../components/Background.astro';
 import Explorer from '../components/Explorer.astro';
-const { title, tab, openTopic, currentPost } = Astro.props;
+import FileIcon from '../components/FileIcon.astro';
+const { title, tab, openTopic, currentPost, headings } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -18,14 +19,20 @@ const { title, tab, openTopic, currentPost } = Astro.props;
     <header>
       <button popovertarget="explorer">Menu</button>
       <a href="/" aria-current={tab ? undefined : 'page'}>Latest posts</a>
-      {tab && <span class="tab">{tab}</span>}
+      {tab && (
+        <div class="tab">
+          {currentPost && <FileIcon />}
+          <span>{tab}</span>
+          <a href="/" aria-label="Close tab" title="Close tab">×</a>
+        </div>
+      )}
     </header>
     <main><slot /></main>
-    <Explorer openTopic={openTopic} currentPost={currentPost} />
+    <Explorer openTopic={openTopic} currentPost={currentPost} headings={headings} />
   </body>
 </html>
 <style>
-  /* In Arial and Helvetica a lower-case l matches a capital I, so the red "Al" also reads as "AI". */
+  /* In Mona Sans a lower-case l matches a capital I, so the red "Al" also reads as "AI". */
   .banner {
     position: sticky;
     top: 0;
@@ -36,7 +43,8 @@ const { title, tab, openTopic, currentPost } = Astro.props;
     padding: 0 1.1rem;
     background: var(--deep);
     color: var(--text);
-    font: bold 1.875rem/var(--banner) Arial, Helvetica, 'Liberation Sans', sans-serif;
+    font: 700 1.75rem/var(--banner) var(--sans);
+    font-stretch: 115%;
   }
   .banner:hover { color: var(--text); }
   .banner span { color: var(--red); }
@@ -55,8 +63,10 @@ const { title, tab, openTopic, currentPost } = Astro.props;
   header > * { padding: 0 1.1rem; white-space: nowrap; }
   a { flex: none; color: var(--soft); text-decoration: none; }
   a:hover { color: var(--text); }
-  .tab { overflow: hidden; text-overflow: ellipsis; }
-  a[aria-current], .tab {
+  .tab { display: flex; align-items: center; gap: 0.4rem; min-width: 0; padding-right: 0.5rem; }
+  .tab span { overflow: hidden; text-overflow: ellipsis; }
+  .tab a { padding: 0 0.4rem; font-size: 1.1rem; }
+  header > a[aria-current], .tab {
     background: var(--blue);
     color: var(--text);
     box-shadow: inset 0 2px var(--accent);

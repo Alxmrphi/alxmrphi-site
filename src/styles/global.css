@@ -1,7 +1,11 @@
+@import '@fontsource-variable/mona-sans/wdth.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
 :root {
   color-scheme: dark;
   --blue: #08203d;
   --green: #0a3b3e;
+  --green-deep: #072e31; /* icon strip */
   --deep: #05172e; /* tab bar and code blocks */
   --mark: #34708a; /* Ogham strokes */
   --text: #e6eef5;
@@ -10,10 +14,16 @@
   --rule: #2d6267;
   --red: #ff5a4f; /* the "Al" in the banner */
   --banner: 4rem;
+  --sans: 'Mona Sans Variable', Arial, Helvetica, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
   --bar: 2.75rem; /* tab bar height */
   --top: calc(var(--banner) + var(--bar));
-  --edge: 22rem; /* width of the green side, where it meets the blue */
+  --strip: 3rem; /* icon strip width */
+  --edge: 24rem; /* width of the green side, where it meets the blue */
   --stroke: 84px; /* length of a full Ogham stroke */
+}
+@media (min-width: 961px) {
+  [data-sidebar-closed] { --edge: calc(var(--strip) + var(--stroke) + 0.5rem); }
 }
 @media (max-width: 960px) {
   :root {
@@ -25,7 +35,7 @@ body {
   margin: 0;
   background: var(--blue);
   color: var(--text);
-  font: 1.0625rem/1.65 system-ui, sans-serif;
+  font: 1.0625rem/1.65 var(--sans);
 }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -40,10 +50,10 @@ a { color: var(--accent); }
   right: calc(100% + 1.25rem);
   color: var(--soft);
   opacity: 0.6;
-  font: 0.8125rem/1 ui-monospace, Menlo, Consolas, monospace;
+  font: 0.8125rem/1 var(--mono);
   top: 0.45em;
 }
-h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; font-stretch: 112%; scroll-margin-top: calc(var(--top) + 1rem); }
 h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); }
 .lines > h1::before { top: 1.3em; }
 .lines > h2::before { top: 0.6em; }
@@ -51,7 +61,7 @@ h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); }
 .lines > .astro-code {
   padding: 1rem;
   background-color: var(--deep) !important;
-  font: 0.9rem/1.6 ui-monospace, Menlo, Consolas, monospace;
+  font: 0.9rem/1.6 var(--mono);
 }
 .lines > .astro-code::before { content: none; }
 @media (max-width: 960px) {

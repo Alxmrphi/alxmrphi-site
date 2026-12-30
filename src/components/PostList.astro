@@ -10,7 +10,7 @@ const { heading, posts } = Astro.props;
       <h2><a href={`/posts/${id}/`}>{data.title}</a></h2>
       <p>{data.description}</p>
       <p class="meta">
-        <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+        {data.date && <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>}
         <a href={`/topics/${data.topic}/`}>{topicName(data.topic)}</a>
       </p>
     </>
